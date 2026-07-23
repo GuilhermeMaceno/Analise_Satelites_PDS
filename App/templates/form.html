@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="padding-left: 70px; margin: 0; box-sizing: border-box;">
+    <style>
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 64px;
+            height: 100vh;
+            background-color: #ffffff;
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+        .side-menu .icon {
+            color: #002b45;
+            margin: 16px 0;
+            cursor: pointer;
+        }
+        .side-menu .divider {
+            width: 32px;
+            height: 1px;
+            background-color: #e0e0e0;
+            margin: 8px 0 16px 0;
+        }
+        .side-menu .spacer {
+            flex: 1;
+        }
+        .side-menu .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #e07b39;
+            color: white;
+            font-family: Arial;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 16px;
+        }
+    </style>
+    <div class="side-menu">
+        <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11.5L12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        </div>
+        <div class="divider"></div>
+        <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/></svg>
+        </div>
+        <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="10" height="18"/><path d="M15 9h4v12h-4"/></svg>
+        </div>
+        <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="1"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
+        </div>
+        <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h8l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/></svg>
+        </div>
+        <div class="spacer"></div>
+        <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="7 6 13 12 7 18"/><polyline points="13 6 19 12 13 18"/></svg>
+        </div>
+        <div class="divider"></div>
+        <div class="avatar">GS</div>
+    </div>
+    <style>
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            background-color: #002b45;
+            padding: 10px;
+            height: 60px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-family: Helvetica, Arial, sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+    <nav>
+        <img src="/templates/logo-erea-header.webp" alt="Logo" style="height: 40px; margin-right: 20px;">
+    </nav>
+    <h1 style="font-family: Arial; font-weight: bold; padding-left: 20px;">Informações do Imóvel</h1>
+    <div style="display: flex; align-items: flex-start; gap: 40px; padding-left: 20px;">
+        <div>
+            <h2 style="font-family: Arial; font-weight: bold;">Dados Atuais</h2>
+            <table style="font-family: Arial; border-collapse: collapse;">
+                <tr><th style="text-align: left; padding-right: 10px;">Nome</th><td>{{Terrenos|safe}}</td></tr>
+                <tr><th style="text-align: left; padding-right: 10px;">Área Total (m²)</th><td>{{ABL|safe}}</td></tr>
+                <tr><th style="text-align: left; padding-right: 10px;">Corretor</th><td>{{Corretor|safe}}</td></tr>
+                <tr><th style="text-align: left; padding-right: 10px;">UF</th><td>{{UF|safe}}</td></tr>
+            </table>
+        </div>
+        <form style="font-family: Arial;">
+            <div style="margin-bottom: 10px;">
+                <label>Nome</label><br>
+                <input type="text" name="nome" value="{{Terrenos|safe}}">
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Área Total (m²)</label><br>
+                <input type="number" name="area_total" value="{{ABL|safe}}">
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>Corretor</label><br>
+                <input type="text" name="corretor" value="{{Corretor|safe}}">
+            </div>
+            <div style="margin-bottom: 10px;">
+                <label>UF</label><br>
+                <input type="text" name="uf" maxlength="2" value="{{UF|safe}}">
+            </div>
+            <button type="submit" style="font-family: Arial; font-weight: bold; color: white; background-color: #002b45; border: none; border-radius: 4px; padding: 10px 20px; cursor: pointer;">Salvar</button>
+        </form>
+    </div>
+</body>
+</html>
